@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor °C → °F · IA</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav class="navbar navbar-dark navbar-custom">
+    <div class="container">
+      <span class="navbar-brand d-flex align-items-center gap-2">
+        <i class="bi bi-thermometer-half fs-4"></i>
+        <span>ConversorIA</span>
+      </span>
+      <span class="badge bg-light text-dark px-3 py-2 rounded-pill fw-semibold">
+        <i class="bi bi-cpu me-1"></i>Modelo Neural
+      </span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero-section text-center text-white py-5">
+    <div class="container">
+      <h1 class="display-5 fw-bold mb-2">Celsius <span class="text-warning">→</span> Fahrenheit</h1>
+      <p class="lead opacity-75">
+        Conversión impulsada por una red neuronal entrenada con TensorFlow&nbsp;/&nbsp;Keras
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MAIN CARD ═══════════════════ -->
+  <main class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <!-- Card principal -->
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+          <!-- Header de la card -->
+          <div class="card-header-custom text-white p-4">
+            <h5 class="mb-0 d-flex align-items-center gap-2">
+              <i class="bi bi-lightning-charge-fill text-warning"></i>
+              Ingresa la temperatura
+            </h5>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- Formulario -->
+            <form id="formConverter" novalidate>
+              <div class="mb-4">
+                <label for="inputCelsius" class="form-label fw-semibold text-muted">
+                  <i class="bi bi-thermometer me-1"></i>Temperatura en Celsius (°C)
+                </label>
+                <div class="input-group input-group-lg">
+                  <input
+                    type="number"
+                    id="inputCelsius"
+                    class="form-control celsius-input"
+                    placeholder="Ej: 100"
+                    step="any"
+                    required
+                    autofocus
+                  />
+                  <span class="input-group-text fw-bold">°C</span>
+                </div>
+                <div class="invalid-feedback">Por favor ingresa un número válido.</div>
+              </div>
+
+              <button type="submit" id="btnConvertir" class="btn btn-convert w-100 btn-lg">
+                <span id="btnText">
+                  <i class="bi bi-arrow-right-circle me-2"></i>Convertir con IA
+                </span>
+                <span id="btnSpinner" class="d-none">
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  Procesando...
+                </span>
+              </button>
+            </form>
+
+            <!-- ─── Resultado ─── -->
+            <div id="resultPanel" class="result-panel mt-4 d-none">
+              <div class="result-badge text-center">
+                <div class="result-label text-muted small mb-1">Resultado del modelo</div>
+                <div class="result-value" id="resultValue">—</div>
+                <div class="result-unit">°F</div>
+              </div>
+
+              <!-- Comparación -->
+              <div class="comparison-box mt-3 p-3 rounded-3">
+                <div class="row text-center g-2">
+                  <div class="col-6">
+                    <div class="small text-muted">Entrada</div>
+                    <div class="fw-bold fs-5" id="cmpCelsius">—</div>
+                    <div class="small text-muted">°C</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="small text-muted">Fórmula exacta</div>
+                    <div class="fw-bold fs-5 text-success" id="cmpFormula">—</div>
+                    <div class="small text-muted">°F</div>
+                  </div>
+                </div>
+                <div class="text-center mt-2">
+                  <span class="badge" id="errorBadge"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div id="errorPanel" class="alert alert-danger mt-4 d-none" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <span id="errorMsg"></span>
+            </div>
+
+          </div><!-- /card-body -->
+        </div><!-- /card -->
+
+        <!-- Historial -->
+        <div id="historialCard" class="card shadow border-0 rounded-4 mt-4 d-none">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="mb-0 fw-semibold text-muted">
+                <i class="bi bi-clock-history me-1"></i>Historial de conversiones
+              </h6>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="btnLimpiar">
+                <i class="bi bi-trash me-1"></i>Limpiar
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>°C</th>
+                    <th>°F (Modelo)</th>
+                    <th>°F (Exacto)</th>
+                    <th>Error</th>
+                  </tr>
+                </thead>
+                <tbody id="historialBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="text-center text-muted small py-4">
+    <i class="bi bi-braces me-1"></i>
+    Servidor Python nativo &nbsp;·&nbsp; Modelo <code>conversor.h5</code> &nbsp;·&nbsp; Bootstrap 5
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc4s9bIOgUxi8T/jzmzj44g0LEp6YBTBK0HdG/Y0s"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Lógica propia -->
+  <script src="app.js"></script>
+</body>
+</html>

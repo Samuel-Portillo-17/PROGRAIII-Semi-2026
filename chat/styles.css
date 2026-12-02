@@ -1,0 +1,208 @@
+/* ══════════════════════════════════════════════
+   ConversorIA – Estilos personalizados
+   Bootstrap 5 como base + variables CSS propias
+   ══════════════════════════════════════════════ */
+
+/* ── Paleta de colores ── */
+:root {
+  --clr-primary:   #4f46e5;   /* Indigo profundo */
+  --clr-secondary: #7c3aed;   /* Violeta */
+  --clr-accent:    #f59e0b;   /* Ámbar / warning */
+  --clr-bg:        #f1f5f9;   /* Fondo general */
+  --clr-card-bg:   #ffffff;
+  --clr-text:      #1e293b;
+  --clr-muted:     #64748b;
+  --clr-success:   #10b981;
+  --clr-danger:    #ef4444;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 10px 40px rgba(79, 70, 229, 0.12);
+  --transition:  all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset & base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* ── Navbar ── */
+.navbar-custom {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  box-shadow: 0 2px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* ── Hero ── */
+.hero-section {
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-secondary) 60%, #db2777 100%);
+  clip-path: ellipse(100% 85% at 50% 0%);
+  padding-bottom: 4rem !important;
+}
+
+/* ── Card principal ── */
+.card {
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: 0 16px 50px rgba(79, 70, 229, 0.18);
+}
+
+.card-header-custom {
+  background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+}
+
+/* ── Input de Celsius ── */
+.celsius-input {
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-color: #c7d2fe;
+  transition: var(--transition);
+}
+
+.celsius-input:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.2);
+}
+
+/* ── Botón principal ── */
+.btn-convert {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 0.75rem;
+  transition: var(--transition);
+}
+
+.btn-convert:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.btn-convert:active {
+  transform: translateY(0);
+}
+
+.btn-convert:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+/* ── Panel de resultado ── */
+.result-panel {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.result-badge {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  border-radius: 1rem;
+  padding: 1.5rem 1rem;
+}
+
+.result-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.result-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--clr-primary);
+  line-height: 1;
+}
+
+.result-unit {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--clr-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ── Caja de comparación ── */
+.comparison-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+/* ── Badges de error ── */
+.badge-perfect {
+  background-color: var(--clr-success);
+  color: #fff;
+}
+
+.badge-good {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.badge-warn {
+  background-color: var(--clr-accent);
+  color: #fff;
+}
+
+/* ── Tabla historial ── */
+#historialBody tr {
+  transition: background-color 0.2s;
+}
+
+#historialBody tr:hover {
+  background-color: #f0f4ff;
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid #e2e8f0;
+  color: var(--clr-muted);
+}
+
+/* ── Animaciones ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.3); }
+  50%       { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+}
+
+.result-value {
+  animation: pulse-glow 2s ease infinite;
+}
+
+/* ── Responsive tweaks ── */
+@media (max-width: 576px) {
+  .result-value {
+    font-size: 2.5rem;
+  }
+
+  .hero-section h1 {
+    font-size: 1.75rem;
+  }
+}
