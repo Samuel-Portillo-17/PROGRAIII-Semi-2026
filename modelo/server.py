@@ -1,6 +1,7 @@
 ﻿"""
-Servidor Python nativo (sin Flask/Django) para inferencia del modelo de conversión.
-Convierte grados Celsius a Fahrenheit usando una red neuronal entrenada.
+Servidor Python nativo (sin Flask/Django) para conversión de temperaturas.
+Soporta conversiones entre Celsius (C), Fahrenheit (F) y Kelvin (K),
+usando el modelo Keras cuando hay conversión directa entre °C y °F.
 
 Requisitos:
     pip install tensorflow numpy
@@ -23,11 +24,7 @@ model = None
 
 
 def load_model():
-    """Carga el modelo Keras una sola vez al primer uso.
-
-    Usa un Dense compatible que ignora 'quantization_config' para evitar
-    el error de incompatibilidad entre versiones de Keras 3.x y TF antiguo.
-    """
+    """Carga el modelo Keras una sola vez al primer uso."""
     global model
     if model is None:
         try:
@@ -52,13 +49,59 @@ def load_model():
     return model
 
 
-def predict_fahrenheit(celsius: float) -> float:
-    """Realiza la predicción con el modelo."""
+def predict_c_to_f(celsius: float) -> float:
+    """Predice Fahrenheit a partir de Celsius usando el modelo."""
     import numpy as np  # type: ignore
     m = load_model()
     input_data = np.array([[celsius]], dtype="float32")
     result = m.predict(input_data, verbose=0)
     return float(result[0][0])
+
+
+def predict_f_to_c(fahrenheit: float) -> float:
+    """Estima Celsius a partir de Fahrenheit usando el modelo (y * x + b)."""
+    m = load_model()
+    weights = m.get_weights()
+    if len(weights) >= 2:
+        w = float(weights[0][0][0])
+        b = float(weights[1][0])
+        if abs(w) > 1e-9:
+            return (fahrenheit - b) / w
+    return (fahrenheit - 32.0) * 5.0 / 9.0
+
+
+def exact_convert(valor: float, origen: str, destino: str) -> float:
+    """Convierte exactamente entre C, F y K."""
+    if origen == destino:
+        return valor
+
+    if origen == "C":
+        celsius = valor
+    elif origen == "F":
+        celsius = (valor - 32.0) * 5.0 / 9.0
+    elif origen == "K":
+        celsius = valor - 273.15
+    else:
+        raise ValueError(f"Unidad de origen no válida: {origen}")
+
+    if destino == "C":
+        return celsius
+    if destino == "F":
+        return celsius * 9.0 / 5.0 + 32.0
+    if destino == "K":
+        return celsius + 273.15
+    raise ValueError(f"Unidad de destino no válida: {destino}")
+
+
+def model_convert(valor: float, origen: str, destino: str) -> tuple[float, bool]:
+    """Devuelve (resultado, usado_modelo). Usa el modelo en C <-> F."""
+    if origen == destino:
+        return valor, False
+    if origen == "C" and destino == "F":
+        return predict_c_to_f(valor), True
+    if origen == "F" and destino == "C":
+        return predict_f_to_c(valor), True
+    return exact_convert(valor, origen, destino), False
 
 
 class ConversorHandler(BaseHTTPRequestHandler):
@@ -123,29 +166,41 @@ class ConversorHandler(BaseHTTPRequestHandler):
             self._send_json(400, {"error": f"JSON inválido: {exc}"})
             return
 
-        celsius = data.get("celsius")
-        if celsius is None:
-            self._send_json(400, {"error": 'Se requiere el campo "celsius"'})
+        valid_units = {"C", "F", "K"}
+        origen = str(data.get("origen", "C")).upper()
+        destino = str(data.get("destino", "F")).upper()
+
+        if origen not in valid_units or destino not in valid_units:
+            self._send_json(400, {"error": 'Unidades válidas: "C", "F", "K"'})
+            return
+
+        raw_val = data.get("valor") if "valor" in data else data.get("celsius")
+        if raw_val is None:
+            self._send_json(400, {"error": 'Se requiere el campo "valor"'})
             return
 
         try:
-            celsius = float(celsius)
+            valor = float(raw_val)
         except (TypeError, ValueError):
-            self._send_json(400, {"error": '"celsius" debe ser un número'})
+            self._send_json(400, {"error": '"valor" debe ser un número'})
             return
 
         try:
-            fahrenheit = predict_fahrenheit(celsius)
+            resultado, usado_modelo = model_convert(valor, origen, destino)
+            exacto = exact_convert(valor, origen, destino)
         except Exception as exc:
-            self._send_json(500, {"error": f"Error en el modelo: {exc}"})
+            self._send_json(500, {"error": f"Error al convertir: {exc}"})
             return
 
         self._send_json(
             200,
             {
-                "celsius": celsius,
-                "fahrenheit": round(fahrenheit, 4),
-                "formula_referencia": round(celsius * 9 / 5 + 32, 4),
+                "valor": valor,
+                "origen": origen,
+                "destino": destino,
+                "resultado": round(resultado, 4),
+                "formula_referencia": round(exacto, 4),
+                "usado_modelo": usado_modelo,
             },
         )
 
