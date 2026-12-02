@@ -1,22 +1,22 @@
 /* ══════════════════════════════════════════════
-   ConversorIA – Estilos personalizados
+   ConversorIA – Estilos personalizados (Tema Azul)
    Bootstrap 5 como base + variables CSS propias
    ══════════════════════════════════════════════ */
 
-/* ── Paleta de colores ── */
+/* ── Paleta de colores azules ── */
 :root {
-  --clr-primary:   #4f46e5;   /* Indigo profundo */
-  --clr-secondary: #7c3aed;   /* Violeta */
-  --clr-accent:    #f59e0b;   /* Ámbar / warning */
-  --clr-bg:        #f1f5f9;   /* Fondo general */
+  --clr-primary:   #0284c7;   /* Azul cielo intenso */
+  --clr-secondary: #1d4ed8;   /* Azul real */
+  --clr-accent:    #0ea5e9;   /* Celeste brillante */
+  --clr-bg:        #f0f7ff;   /* Fondo azul muy suave */
   --clr-card-bg:   #ffffff;
-  --clr-text:      #1e293b;
-  --clr-muted:     #64748b;
-  --clr-success:   #10b981;
-  --clr-danger:    #ef4444;
+  --clr-text:      #0f172a;
+  --clr-muted:     #475569;
+  --clr-success:   #059669;
+  --clr-danger:    #dc2626;
 
   --radius-card: 1rem;
-  --shadow-card: 0 10px 40px rgba(79, 70, 229, 0.12);
+  --shadow-card: 0 10px 40px rgba(2, 132, 199, 0.14);
   --transition:  all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -42,13 +42,13 @@ main {
 
 /* ── Navbar ── */
 .navbar-custom {
-  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
-  box-shadow: 0 2px 12px rgba(79, 70, 229, 0.3);
+  background: linear-gradient(135deg, #0369a1, var(--clr-secondary));
+  box-shadow: 0 2px 12px rgba(2, 132, 199, 0.3);
 }
 
 /* ── Hero ── */
 .hero-section {
-  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-secondary) 60%, #db2777 100%);
+  background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 60%, #1e3a8a 100%);
   clip-path: ellipse(100% 85% at 50% 0%);
   padding-bottom: 4rem !important;
 }
@@ -61,7 +61,7 @@ main {
 }
 
 .card:hover {
-  box-shadow: 0 16px 50px rgba(79, 70, 229, 0.18);
+  box-shadow: 0 16px 50px rgba(2, 132, 199, 0.2);
 }
 
 .card-header-custom {
@@ -72,13 +72,19 @@ main {
 .celsius-input {
   font-size: 1.25rem;
   font-weight: 600;
-  border-color: #c7d2fe;
+  border-color: #bae6fd;
   transition: var(--transition);
 }
 
 .celsius-input:focus {
   border-color: var(--clr-primary);
-  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.2);
+  box-shadow: 0 0 0 0.25rem rgba(2, 132, 199, 0.22);
+}
+
+.input-group-text {
+  background-color: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0369a1;
 }
 
 /* ── Botón principal ── */
@@ -93,9 +99,9 @@ main {
 }
 
 .btn-convert:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4338ca, #6d28d9);
+  background: linear-gradient(135deg, #0369a1, #1e40af);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
 }
 
 .btn-convert:active {
@@ -113,7 +119,8 @@ main {
 }
 
 .result-badge {
-  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+  border: 1px solid #bae6fd;
   border-radius: 1rem;
   padding: 1.5rem 1rem;
 }
@@ -127,21 +134,21 @@ main {
 .result-value {
   font-size: 3.5rem;
   font-weight: 800;
-  color: var(--clr-primary);
+  color: var(--clr-secondary);
   line-height: 1;
 }
 
 .result-unit {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--clr-secondary);
+  color: var(--clr-primary);
   margin-top: 0.25rem;
 }
 
 /* ── Caja de comparación ── */
 .comparison-box {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #f8fbff;
+  border: 1px solid #dbeafe;
 }
 
 /* ── Badges de error ── */
@@ -151,12 +158,12 @@ main {
 }
 
 .badge-good {
-  background-color: #3b82f6;
+  background-color: var(--clr-accent);
   color: #fff;
 }
 
 .badge-warn {
-  background-color: var(--clr-accent);
+  background-color: #2563eb;
   color: #fff;
 }
 
@@ -166,12 +173,12 @@ main {
 }
 
 #historialBody tr:hover {
-  background-color: #f0f4ff;
+  background-color: #eff6ff;
 }
 
 /* ── Footer ── */
 footer {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #dbeafe;
   color: var(--clr-muted);
 }
 
@@ -188,8 +195,8 @@ footer {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.3); }
-  50%       { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.3); }
+  50%       { box-shadow: 0 0 0 10px rgba(2, 132, 199, 0); }
 }
 
 .result-value {
