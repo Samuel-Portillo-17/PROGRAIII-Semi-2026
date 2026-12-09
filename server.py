@@ -107,10 +107,12 @@ PREGUNTA DEL CLIENTE:
 SESIONES = {}
 
 DB_CONFIG = {
-    "host": "localhost",
+    "host": "127.0.0.1",
+    "port": 3307,
     "user": "root",
     "password": "",
-    "database": "akari_store"
+    "database": "akari_store",
+    "connection_timeout": 5
 }
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -124,6 +126,30 @@ os.makedirs(CARPETA_IMAGENES, exist_ok=True)
 
 def conectar_bd():
     return mysql.connector.connect(**DB_CONFIG)
+
+
+def inicializar_tabla_categorias():
+    """Crea la tabla si todavía no existe; conserva todas las categorías actuales."""
+    conexion = None
+    cursor = None
+    try:
+        conexion = conectar_bd()
+        cursor = conexion.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS categorias (
+                id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+                tipo_producto VARCHAR(80) NOT NULL,
+                nombre VARCHAR(80) NOT NULL,
+                UNIQUE KEY uq_categoria_tipo_nombre (tipo_producto, nombre)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """)
+        conexion.commit()
+        print("Tabla de categorías verificada correctamente.")
+    finally:
+        if cursor:
+            cursor.close()
+        if conexion:
+            conexion.close()
 
 
 def obtener_sesion(handler):
@@ -310,6 +336,52 @@ class MiServidor(SimpleHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
 
+        # CONSULTAR CATEGORIAS
+        if url.path == "/categorias":
+            if not obtener_sesion(self):
+                responder_json(self, {
+                    "estado": False,
+                    "mensaje": "Debe iniciar sesión."
+                }, 401)
+                return
+
+            conexion = None
+            cursor = None
+
+            try:
+                conexion = conectar_bd()
+                cursor = conexion.cursor(dictionary=True)
+
+                cursor.execute("""
+                    SELECT id_categoria, tipo_producto, nombre
+                    FROM categorias
+                    ORDER BY tipo_producto ASC, nombre ASC
+                """)
+
+                categorias = cursor.fetchall()
+
+                responder_json(self, {
+                    "estado": True,
+                    "categorias": categorias
+                })
+
+            except Exception as error:
+                print("ERROR AL CARGAR CATEGORIAS:", repr(error))
+                traceback.print_exc()
+
+                responder_json(self, {
+                    "estado": False,
+                    "mensaje": "No se pudieron cargar las categorías."
+                }, 500)
+
+            finally:
+                if cursor:
+                    cursor.close()
+                if conexion:
+                    conexion.close()
+
+            return
+
         if url.path == "/productos":
             conexion = None
             cursor = None
@@ -486,6 +558,59 @@ class MiServidor(SimpleHTTPRequestHandler):
         url = urlparse(self.path)
 
         
+        # REGISTRAR CATEGORIA
+        if url.path == "/categorias":
+            if not obtener_sesion(self):
+                responder_json(self, {"estado": False, "mensaje": "Debe iniciar sesión."}, 401)
+                return
+            if not puede_administrar(self):
+                responder_json(self, {"estado": False, "mensaje": "No tiene permiso para registrar categorías."}, 403)
+                return
+
+            conexion = None
+            cursor = None
+            try:
+                datos = leer_json(self)
+                tipo_producto = str(datos.get("tipo_producto", "")).strip()
+                nombre = str(datos.get("nombre", "")).strip()
+
+                if not tipo_producto or not nombre:
+                    responder_json(self, {"estado": False, "mensaje": "Complete el tipo de producto y el nombre de la categoría."}, 400)
+                    return
+                if len(tipo_producto) > 50 or len(nombre) > 80:
+                    responder_json(self, {"estado": False, "mensaje": "El tipo de producto o la categoría supera la longitud permitida."}, 400)
+                    return
+
+                conexion = conectar_bd()
+                cursor = conexion.cursor()
+                cursor.execute("""
+                    INSERT INTO categorias (tipo_producto, nombre)
+                    VALUES (%s, %s)
+                """, (tipo_producto, nombre))
+                nuevo_id = cursor.lastrowid
+                conexion.commit()
+                responder_json(self, {
+                    "estado": True,
+                    "mensaje": "Categoría registrada correctamente.",
+                    "id_categoria": nuevo_id
+                }, 201)
+            except mysql.connector.IntegrityError:
+                if conexion:
+                    conexion.rollback()
+                responder_json(self, {"estado": False, "mensaje": "Esa categoría ya existe para ese tipo de producto."}, 409)
+            except Exception as error:
+                if conexion:
+                    conexion.rollback()
+                print("ERROR AL REGISTRAR CATEGORIA:", repr(error))
+                traceback.print_exc()
+                responder_json(self, {"estado": False, "mensaje": "No se pudo registrar la categoría."}, 500)
+            finally:
+                if cursor:
+                    cursor.close()
+                if conexion:
+                    conexion.close()
+            return
+
         if url.path == "/chat-ia":
             conexion = None
             cursor = None
@@ -1445,6 +1570,135 @@ class MiServidor(SimpleHTTPRequestHandler):
         }, 404)
 
 
+    def do_PUT(self):
+        url = urlparse(self.path)
+        if url.path != "/categorias":
+            responder_json(self, {"estado": False, "mensaje": "Ruta no encontrada."}, 404)
+            return
+        if not obtener_sesion(self):
+            responder_json(self, {"estado": False, "mensaje": "Debe iniciar sesión."}, 401)
+            return
+        if not puede_administrar(self):
+            responder_json(self, {"estado": False, "mensaje": "No tiene permiso para modificar categorías."}, 403)
+            return
+
+        conexion = None
+        cursor = None
+        try:
+            datos = leer_json(self)
+            try:
+                id_categoria = int(datos.get("id_categoria", 0))
+            except (ValueError, TypeError):
+                id_categoria = 0
+            nuevo_tipo = str(datos.get("tipo_producto", "")).strip()
+            nuevo_nombre = str(datos.get("nombre", "")).strip()
+
+            if id_categoria <= 0 or not nuevo_tipo or not nuevo_nombre:
+                responder_json(self, {"estado": False, "mensaje": "ID, tipo de producto y nombre de categoría son obligatorios."}, 400)
+                return
+            if len(nuevo_tipo) > 50 or len(nuevo_nombre) > 80:
+                responder_json(self, {"estado": False, "mensaje": "El tipo de producto o la categoría supera la longitud permitida."}, 400)
+                return
+
+            conexion = conectar_bd()
+            cursor = conexion.cursor(dictionary=True)
+            cursor.execute("SELECT tipo_producto, nombre FROM categorias WHERE id_categoria = %s", (id_categoria,))
+            anterior = cursor.fetchone()
+            if not anterior:
+                responder_json(self, {"estado": False, "mensaje": "La categoría no existe."}, 404)
+                return
+
+            cursor.execute("""
+                UPDATE categorias
+                SET tipo_producto = %s, nombre = %s
+                WHERE id_categoria = %s
+            """, (nuevo_tipo, nuevo_nombre, id_categoria))
+
+            # Sincronizar los productos que utilizaban la categoría anterior.
+            cursor.execute("""
+                UPDATE productos
+                SET tipo_producto = %s, categoria = %s
+                WHERE tipo_producto = %s AND categoria = %s
+            """, (nuevo_tipo, nuevo_nombre, anterior["tipo_producto"], anterior["nombre"]))
+
+            conexion.commit()
+            responder_json(self, {"estado": True, "mensaje": "Categoría actualizada correctamente."})
+        except mysql.connector.IntegrityError:
+            if conexion:
+                conexion.rollback()
+            responder_json(self, {"estado": False, "mensaje": "Ya existe una categoría con ese nombre para ese tipo de producto."}, 409)
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+            print("ERROR AL ACTUALIZAR CATEGORIA:", repr(error))
+            traceback.print_exc()
+            responder_json(self, {"estado": False, "mensaje": "No se pudo actualizar la categoría."}, 500)
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+    def do_DELETE(self):
+        url = urlparse(self.path)
+        if url.path != "/categorias":
+            responder_json(self, {"estado": False, "mensaje": "Ruta no encontrada."}, 404)
+            return
+        if not obtener_sesion(self):
+            responder_json(self, {"estado": False, "mensaje": "Debe iniciar sesión."}, 401)
+            return
+        if not puede_administrar(self):
+            responder_json(self, {"estado": False, "mensaje": "No tiene permiso para eliminar categorías."}, 403)
+            return
+
+        conexion = None
+        cursor = None
+        try:
+            datos = leer_json(self)
+            try:
+                id_categoria = int(datos.get("id_categoria", 0))
+            except (ValueError, TypeError):
+                id_categoria = 0
+            if id_categoria <= 0:
+                responder_json(self, {"estado": False, "mensaje": "ID de categoría no válido."}, 400)
+                return
+
+            conexion = conectar_bd()
+            cursor = conexion.cursor(dictionary=True)
+            cursor.execute("SELECT tipo_producto, nombre FROM categorias WHERE id_categoria = %s", (id_categoria,))
+            categoria = cursor.fetchone()
+            if not categoria:
+                responder_json(self, {"estado": False, "mensaje": "La categoría no existe."}, 404)
+                return
+
+            cursor.execute("""
+                SELECT COUNT(*) AS total
+                FROM productos
+                WHERE tipo_producto = %s AND categoria = %s
+            """, (categoria["tipo_producto"], categoria["nombre"]))
+            if cursor.fetchone()["total"] > 0:
+                responder_json(self, {
+                    "estado": False,
+                    "mensaje": "No se puede eliminar: hay productos que utilizan esta categoría."
+                }, 409)
+                return
+
+            cursor.execute("DELETE FROM categorias WHERE id_categoria = %s", (id_categoria,))
+            conexion.commit()
+            responder_json(self, {"estado": True, "mensaje": "Categoría eliminada correctamente."})
+        except Exception as error:
+            if conexion:
+                conexion.rollback()
+            print("ERROR AL ELIMINAR CATEGORIA:", repr(error))
+            traceback.print_exc()
+            responder_json(self, {"estado": False, "mensaje": "No se pudo eliminar la categoría."}, 500)
+        finally:
+            if cursor:
+                cursor.close()
+            if conexion:
+                conexion.close()
+
+
 if __name__ == "__main__":
     print("==========================================")
     print("       AKARI STORE - SERVIDOR")
@@ -1452,6 +1706,7 @@ if __name__ == "__main__":
     print("Base de datos:", DB_CONFIG["database"])
     print("Servidor: http://localhost:" + str(PORT))
     print("==========================================")
+    inicializar_tabla_categorias()
     mostrar_restricciones_pedidos()
 
     servidor = HTTPServer(
