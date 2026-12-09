@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,21 +9,26 @@
     <link rel="stylesheet" href="/css/catalogo.css">
 </head>
 <body>
+
 <nav class="navbar navbar-akari">
     <div class="container py-2 d-flex justify-content-between align-items-center">
         <a href="/index.html" class="d-flex align-items-center gap-2 text-decoration-none">
             <img src="/img/logo-akari.jpg" class="logo-akari" alt="Logo Akari Store">
             <span class="fw-bold fs-4 text-dark">AKARI <span class="texto-morado">STORE</span></span>
         </a>
+
         <div class="d-flex align-items-center flex-wrap gap-3">
             <span id="nombreUsuario" class="text-secondary small"></span>
             <a href="/index.html">Inicio</a>
+            <a href="/personalizar.html">Personaliza</a>
+            <a href="/pedidos.html">pedidos</a>
             <button id="btnCerrar" class="btn btn-outline-dark btn-sm" type="button">Cerrar sesión</button>
         </div>
     </div>
 </nav>
 
 <main class="container py-5">
+
     <div class="text-center mb-4">
         <h1 class="titulo">Nuestro catálogo</h1>
         <p class="text-secondary">Camisas, termos y cuadros personalizados</p>
@@ -31,15 +37,23 @@
 
     <div id="panelAdministrador" class="mb-4 text-center" style="display:none">
         <button id="btnNuevo" class="btn btn-akari" type="button">+ Agregar producto</button>
-        <button id="btnAdministrarCategorias" class="btn btn-outline-dark" type="button">Administrar categorías</button>
+        <button id="btnAdministrarCategorias" class="btn btn-outline-dark" type="button">
+            Administrar categorías
+        </button>
     </div>
 
+    <!-- ADMINISTRAR CATEGORÍAS -->
     <section id="panelCategorias" class="card border-0 shadow-sm mb-4" style="display:none">
         <div class="card-body p-4">
             <h4 class="mb-3">Administrar categorías</h4>
-            <p class="text-secondary">Las categorías se administran por tipo de producto. No puedes eliminar una categoría que tenga productos asociados.</p>
+
+            <p class="text-secondary">
+                Las categorías se administran por tipo de producto.
+                No puedes eliminar una categoría que tenga productos asociados.
+            </p>
 
             <form id="formCategoria" class="row g-3 mb-4">
+
                 <div class="col-md-4">
                     <label for="tipoCategoriaAdmin" class="form-label">Tipo de producto</label>
                     <select id="tipoCategoriaAdmin" class="form-select" required>
@@ -48,34 +62,53 @@
                         <option value="Cuadros personalizados">Cuadros personalizados</option>
                     </select>
                 </div>
+
                 <div class="col-md-5">
                     <label for="nombreCategoriaAdmin" class="form-label">Nombre de categoría</label>
                     <input id="nombreCategoriaAdmin" class="form-control" maxlength="80" required>
                 </div>
+
                 <div class="col-md-3 d-flex align-items-end gap-2">
-                    <button id="btnGuardarCategoria" class="btn btn-akari" type="submit">Agregar</button>
-                    <button id="btnCancelarCategoria" class="btn btn-secondary" type="button" style="display:none">Cancelar</button>
+                    <button id="btnGuardarCategoria" class="btn btn-akari" type="submit">
+                        Agregar
+                    </button>
+                    <button id="btnCancelarCategoria" class="btn btn-secondary" type="button" style="display:none">
+                        Cancelar
+                    </button>
                 </div>
             </form>
+
             <div id="listaCategoriasAdmin"></div>
-            <button id="btnCerrarCategorias" class="btn btn-outline-secondary mt-3" type="button">Cerrar</button>
+
+            <button id="btnCerrarCategorias" class="btn btn-outline-secondary mt-3" type="button">
+                Cerrar
+            </button>
         </div>
     </section>
 
+    <!-- FORMULARIO DE PRODUCTOS -->
     <section id="formularioProducto" class="card border-0 shadow-sm mb-4" style="display:none">
         <div class="card-body p-4">
+
             <h4 id="tituloFormulario" class="mb-3">Agregar producto</h4>
+
             <form id="formProducto" enctype="multipart/form-data">
+
                 <input type="hidden" id="idProducto" name="id_producto">
+
                 <div class="row g-3">
+
                     <div class="col-md-6">
                         <label for="nombre" class="form-label">Nombre del producto</label>
                         <input id="nombre" name="nombre" class="form-control" maxlength="100" required>
                     </div>
+
                     <div class="col-md-6">
                         <label for="precio" class="form-label">Precio ($)</label>
-                        <input id="precio" name="precio" type="number" min="0.01" step="0.01" class="form-control" required>
+                        <input id="precio" name="precio" type="number" min="0.01" step="0.01"
+                               class="form-control" required>
                     </div>
+
                     <div class="col-md-6">
                         <label for="tipo_producto" class="form-label">Tipo de producto</label>
                         <select id="tipo_producto" name="tipo_producto" class="form-select" required>
@@ -85,45 +118,68 @@
                             <option value="Cuadros personalizados">Cuadros personalizados</option>
                         </select>
                     </div>
+
                     <div class="col-md-6">
                         <label for="categoria" class="form-label">Categoría del diseño</label>
                         <select id="categoria" name="categoria" class="form-select" required disabled>
                             <option value="">Primero seleccione un tipo</option>
                         </select>
                     </div>
+
                     <div class="col-12">
                         <label for="descripcion" class="form-label">Descripción</label>
-                        <textarea id="descripcion" name="descripcion" class="form-control" rows="3" maxlength="2000" placeholder="Describe el diseño y sus detalles."></textarea>
+                        <textarea id="descripcion" name="descripcion" class="form-control"
+                                  rows="3" maxlength="2000"
+                                  placeholder="Describe el diseño y sus detalles."></textarea>
                     </div>
+
                     <div class="col-md-8">
                         <label for="imagen" class="form-label">Imagen del producto</label>
-                        <input id="imagen" name="imagen" type="file" class="form-control" accept="image/jpeg,image/png,image/webp">
-                        <small class="text-secondary">JPG, PNG o WEBP. Máximo 5 MB. Al editar puedes dejarlo vacío para conservar la imagen.</small>
+                        <input id="imagen" name="imagen" type="file" class="form-control"
+                               accept="image/jpeg,image/png,image/webp">
+                        <small class="text-secondary">
+                            JPG, PNG o WEBP. Máximo 5 MB. Al editar puedes dejarlo vacío para conservar la imagen.
+                        </small>
                     </div>
+
                     <div class="col-md-4 d-flex align-items-end">
                         <div class="form-check mb-2">
-                            <input id="activo" name="activo" type="checkbox" class="form-check-input" checked>
+                            <input id="activo" name="activo" type="checkbox"
+                                   class="form-check-input" checked>
                             <label for="activo" class="form-check-label">Producto activo</label>
                         </div>
                     </div>
+
                 </div>
+
                 <div class="mt-4 d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn btn-akari" id="btnGuardar">Guardar producto</button>
-                    <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-akari" id="btnGuardar">
+                        Guardar producto
+                    </button>
+                    <button type="button" id="btnCancelar" class="btn btn-secondary">
+                        Cancelar
+                    </button>
                 </div>
+
             </form>
         </div>
     </section>
 
     <div id="mensaje" class="alert d-none" role="alert" aria-live="polite"></div>
 
+    <!-- FILTROS -->
     <section class="filtros-catalogo mb-4">
+
         <h5 class="mb-3">Buscar productos</h5>
+
         <div class="row g-3">
+
             <div class="col-12">
                 <label for="busqueda" class="form-label">Nombre o descripción</label>
-                <input id="busqueda" type="search" class="form-control" placeholder="Ejemplo: Goku, Kuromi, Michael Jackson...">
+                <input id="busqueda" type="search" class="form-control"
+                       placeholder="Ejemplo: Goku, Kuromi, Michael Jackson...">
             </div>
+
             <div class="col-md-4">
                 <label for="filtroTipo" class="form-label">Tipo de producto</label>
                 <select id="filtroTipo" class="form-select">
@@ -133,33 +189,85 @@
                     <option value="Cuadros personalizados">Cuadros personalizados</option>
                 </select>
             </div>
+
             <div class="col-md-4">
                 <label for="filtroCategoria" class="form-label">Categoría</label>
                 <select id="filtroCategoria" class="form-select">
                     <option value="">Todas las categorías</option>
                 </select>
             </div>
+
             <div class="col-md-4">
                 <label for="filtroEstado" class="form-label">Disponibilidad</label>
                 <select id="filtroEstado" class="form-select">
-                    <option value="activos">Productos disponibles</option>
+                    <option value="activos">Productos activos</option>
+                    <option value="inactivos">Productos inactivos</option>
                     <option value="todos">Todos los productos</option>
                 </select>
             </div>
+
             <div class="col-12 text-end">
-                <button id="btnLimpiarFiltros" class="btn btn-outline-secondary btn-sm" type="button">Limpiar filtros</button>
+                <button id="btnLimpiarFiltros" class="btn btn-outline-secondary btn-sm" type="button">
+                    Limpiar filtros
+                </button>
             </div>
+
         </div>
     </section>
 
     <div id="resumenResultados" class="text-secondary small mb-3" aria-live="polite"></div>
+
     <div id="cargando" class="text-center py-4">Cargando productos...</div>
+
     <div id="catalogo" class="row g-4"></div>
+
     <div id="sinProductos" class="text-center text-secondary py-4" hidden>
         <h5>No se encontraron productos.</h5>
         <p>Prueba con otro nombre, tipo de producto o categoría.</p>
     </div>
+
 </main>
+
+
+<!-- CHAT IA AKARI STORE -->
+<div id="chatAkari" class="chat-akari">
+
+    <button id="btnChatAkari" class="chat-boton" type="button"
+            aria-label="Abrir asistente virtual">
+        <span>💬</span>
+        <span class="chat-texto-boton">¿Necesitas ayuda?</span>
+    </button>
+
+    <section id="ventanaChat" class="chat-ventana" style="display:none">
+
+        <div class="chat-encabezado">
+            <div>
+                <strong>Asistente Akari Store ✨</strong>
+                <small>Estoy aquí para ayudarte</small>
+            </div>
+
+            <button id="cerrarChat" type="button"
+                    aria-label="Cerrar chat">×</button>
+        </div>
+
+        <div id="mensajesChat" class="chat-mensajes" aria-live="polite">
+            <div class="mensaje-chat mensaje-ia">
+                ¡Hola! 👋 Soy el asistente de Akari Store.
+                Puedes preguntarme sobre nuestros productos, diseños y precios.
+            </div>
+        </div>
+
+        <form id="formChat" class="chat-formulario">
+            <input id="entradaChat" type="text"
+                   placeholder="Escribe tu pregunta..."
+                   maxlength="1000" autocomplete="off" required>
+
+            <button id="btnEnviarChat" type="submit"
+                    aria-label="Enviar mensaje">➤</button>
+        </form>
+
+    </section>
+</div>
 
 <footer class="footer-catalogo text-center py-4">
     <p class="mb-1">Akari Store</p>
@@ -169,47 +277,90 @@
 <script>
 "use strict";
 
+/* ==========================================
+   DATOS DEL USUARIO Y PERMISOS
+========================================== */
+
 const rol = (localStorage.getItem("rol") || "").trim().toLowerCase();
 const nombre = localStorage.getItem("nombre") || localStorage.getItem("usuario") || "";
+
 const puedeAdministrar = rol === "administrador" || rol === "empleado";
 
 document.getElementById("nombreUsuario").textContent = nombre;
-document.getElementById("panelAdministrador").style.display = puedeAdministrar ? "block" : "none";
+
+document.getElementById("panelAdministrador").style.display =
+    puedeAdministrar ? "block" : "none";
+
+/* ==========================================
+   ELEMENTOS Y VARIABLES
+========================================== */
 
 const catalogo = document.getElementById("catalogo");
 const formulario = document.getElementById("formularioProducto");
 const formProducto = document.getElementById("formProducto");
 const mensaje = document.getElementById("mensaje");
+
 const selectorTipo = document.getElementById("tipo_producto");
 const selectorCategoria = document.getElementById("categoria");
+
 const filtroTipo = document.getElementById("filtroTipo");
 const filtroCategoria = document.getElementById("filtroCategoria");
+const filtroEstado = document.getElementById("filtroEstado");
 
 let productos = [];
 let categorias = [];
 let categoriasPorTipo = {};
 let categoriaEnEdicion = null;
 
+/* ==========================================
+   CONFIGURAR FILTRO SEGÚN EL ROL
+========================================== */
+
+// Administradores y empleados pueden ver todos los productos.
+// Los clientes solamente pueden ver los productos activos.
+
+filtroEstado.value = puedeAdministrar ? "todos" : "activos";
+
+if (!puedeAdministrar) {
+    filtroEstado.disabled = true;
+}
+
+/* ==========================================
+   MENSAJES Y FUNCIONES AUXILIARES
+========================================== */
+
 function mostrarMensaje(texto, tipo = "danger") {
     mensaje.textContent = texto;
     mensaje.className = "alert alert-" + tipo;
 }
+
 function ocultarMensaje() {
     mensaje.textContent = "";
     mensaje.className = "alert d-none";
 }
+
 function escapar(texto) {
     return String(texto ?? "").replace(/[&<>"']/g, letra => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
     })[letra]);
 }
 
+/* ==========================================
+   CARGAR CATEGORÍAS
+========================================== */
+
 async function cargarCategorias() {
+
     const respuesta = await fetch("/categorias", {
         method: "GET",
         cache: "no-store",
         credentials: "same-origin"
     });
+
     const datos = await respuesta.json();
 
     if (!respuesta.ok || datos.estado === false) {
@@ -217,437 +368,1080 @@ async function cargarCategorias() {
     }
 
     categorias = Array.isArray(datos.categorias) ? datos.categorias : [];
+
     categoriasPorTipo = {};
 
     categorias.forEach(categoria => {
+
         const tipo = categoria.tipo_producto;
-        if (!categoriasPorTipo[tipo]) categoriasPorTipo[tipo] = [];
+
+        if (!categoriasPorTipo[tipo]) {
+            categoriasPorTipo[tipo] = [];
+        }
+
         categoriasPorTipo[tipo].push(categoria.nombre);
     });
 
     actualizarCategoriasFormulario();
     actualizarFiltroCategorias();
-    if (puedeAdministrar) dibujarListaCategorias();
+
+    if (puedeAdministrar) {
+        dibujarListaCategorias();
+    }
 }
 
+/* ==========================================
+   CATEGORÍAS DEL FORMULARIO
+========================================== */
+
 function actualizarCategoriasFormulario(categoriaActual = "") {
-    const categorias = categoriasPorTipo[selectorTipo.value] || [];
+
+    const listaCategorias = categoriasPorTipo[selectorTipo.value] || [];
+
     selectorCategoria.innerHTML = "";
+
     const inicial = document.createElement("option");
     inicial.value = "";
-    inicial.textContent = categorias.length ? "Seleccione una categoría" : "Primero seleccione un tipo";
+
+    inicial.textContent = listaCategorias.length
+        ? "Seleccione una categoría"
+        : "Primero seleccione un tipo";
+
     selectorCategoria.appendChild(inicial);
 
-    categorias.forEach(categoria => {
+    listaCategorias.forEach(categoria => {
+
         const opcion = document.createElement("option");
+
         opcion.value = categoria;
         opcion.textContent = categoria;
+
         selectorCategoria.appendChild(opcion);
     });
-    selectorCategoria.disabled = categorias.length === 0;
-    if (categoriaActual && !categorias.includes(categoriaActual)) {
+
+    selectorCategoria.disabled = listaCategorias.length === 0;
+
+    if (categoriaActual && !listaCategorias.includes(categoriaActual)) {
+
         const opcionAnterior = document.createElement("option");
+
         opcionAnterior.value = categoriaActual;
         opcionAnterior.textContent = categoriaActual + " (categoría actual)";
+
         selectorCategoria.appendChild(opcionAnterior);
         selectorCategoria.value = categoriaActual;
-    } else if (categorias.includes(categoriaActual)) {
+
+    } else if (listaCategorias.includes(categoriaActual)) {
+
         selectorCategoria.value = categoriaActual;
     }
 }
 
+/* ==========================================
+   CATEGORÍAS DE LOS FILTROS
+========================================== */
+
 function actualizarFiltroCategorias(categoriaActual = "") {
+
     const tipo = filtroTipo.value;
-    const categorias = tipo
+
+    const listaCategorias = tipo
         ? (categoriasPorTipo[tipo] || [])
         : [...new Set(Object.values(categoriasPorTipo).flat())];
 
     filtroCategoria.innerHTML = "";
+
     const todas = document.createElement("option");
+
     todas.value = "";
     todas.textContent = "Todas las categorías";
+
     filtroCategoria.appendChild(todas);
 
-    categorias.forEach(categoria => {
+    listaCategorias.forEach(categoria => {
+
         const opcion = document.createElement("option");
+
         opcion.value = categoria;
         opcion.textContent = categoria;
+
         filtroCategoria.appendChild(opcion);
     });
-    filtroCategoria.value = categorias.includes(categoriaActual) ? categoriaActual : "";
+
+    filtroCategoria.value = listaCategorias.includes(categoriaActual)
+        ? categoriaActual
+        : "";
 }
+
+/* ==========================================
+   ABRIR FORMULARIO DE PRODUCTO
+========================================== */
 
 function abrirFormulario(producto = null) {
+
     if (!puedeAdministrar) return;
+
     ocultarMensaje();
+
     formProducto.reset();
 
-    document.getElementById("idProducto").value = producto ? producto.id_producto : "";
-    document.getElementById("nombre").value = producto ? producto.nombre : "";
-    document.getElementById("precio").value = producto ? producto.precio : "";
-    document.getElementById("descripcion").value = producto ? (producto.descripcion || "") : "";
-    document.getElementById("activo").checked = producto ? Number(producto.activo) === 1 : true;
-    selectorTipo.value = producto ? (producto.tipo_producto || "") : "";
-    actualizarCategoriasFormulario(producto ? (producto.categoria || "") : "");
+    document.getElementById("idProducto").value =
+        producto ? producto.id_producto : "";
 
-    document.getElementById("tituloFormulario").textContent = producto ? "Editar producto" : "Agregar producto";
-    document.getElementById("btnGuardar").textContent = producto ? "Guardar cambios" : "Guardar producto";
+    document.getElementById("nombre").value =
+        producto ? producto.nombre : "";
+
+    document.getElementById("precio").value =
+        producto ? producto.precio : "";
+
+    document.getElementById("descripcion").value =
+        producto ? (producto.descripcion || "") : "";
+
+    document.getElementById("activo").checked =
+        producto ? Number(producto.activo) === 1 : true;
+
+    selectorTipo.value =
+        producto ? (producto.tipo_producto || "") : "";
+
+    actualizarCategoriasFormulario(
+        producto ? (producto.categoria || "") : ""
+    );
+
+    document.getElementById("tituloFormulario").textContent =
+        producto ? "Editar producto" : "Agregar producto";
+
+    document.getElementById("btnGuardar").textContent =
+        producto ? "Guardar cambios" : "Guardar producto";
+
     document.getElementById("imagen").value = "";
+
     formulario.style.display = "block";
-    formulario.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    formulario.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
+/* ==========================================
+   CERRAR FORMULARIO
+========================================== */
+
 function cerrarFormulario() {
+
     formulario.style.display = "none";
+
     formProducto.reset();
-    selectorCategoria.innerHTML = '<option value="">Primero seleccione un tipo</option>';
+
+    document.getElementById("idProducto").value = "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Agregar producto";
+
+    document.getElementById("btnGuardar").textContent =
+        "Guardar producto";
+
+    selectorCategoria.innerHTML =
+        '<option value="">Primero seleccione un tipo</option>';
+
     selectorCategoria.disabled = true;
 }
 
+/* ==========================================
+   DIBUJAR CATÁLOGO
+========================================== */
+
 function dibujarCatalogo() {
-    const busqueda = document.getElementById("busqueda").value.trim().toLowerCase();
+
+    const busqueda = document.getElementById("busqueda")
+        .value.trim().toLowerCase();
+
     const tipoSeleccionado = filtroTipo.value;
     const categoriaSeleccionada = filtroCategoria.value;
-    const verTodos = document.getElementById("filtroEstado").value === "todos";
+    const estadoSeleccionado = filtroEstado.value;
 
     const lista = productos.filter(p => {
+
         const activo = Number(p.activo) === 1;
-        const texto = [p.nombre, p.descripcion, p.tipo_producto, p.categoria]
-            .map(valor => String(valor || "").toLowerCase()).join(" ");
+
+        const texto = [
+            p.nombre,
+            p.descripcion,
+            p.tipo_producto,
+            p.categoria
+        ]
+        .map(valor => String(valor || "").toLowerCase())
+        .join(" ");
+
+        // Los clientes solo pueden ver productos activos.
+        let coincideEstado;
+
+        if (!puedeAdministrar) {
+
+            coincideEstado = activo;
+
+        } else {
+
+            coincideEstado =
+                estadoSeleccionado === "todos" ||
+                (estadoSeleccionado === "activos" && activo) ||
+                (estadoSeleccionado === "inactivos" && !activo);
+        }
+
         return texto.includes(busqueda) &&
             (!tipoSeleccionado || p.tipo_producto === tipoSeleccionado) &&
             (!categoriaSeleccionada || p.categoria === categoriaSeleccionada) &&
-            (puedeAdministrar ? (verTodos || activo) : activo);
+            coincideEstado;
     });
 
     catalogo.innerHTML = "";
-    document.getElementById("sinProductos").hidden = lista.length > 0;
+
+    document.getElementById("sinProductos").hidden =
+        lista.length > 0;
+
     document.getElementById("resumenResultados").textContent =
-        lista.length === 1 ? "Se encontró 1 producto." : "Se encontraron " + lista.length + " productos.";
+        lista.length === 1
+            ? "Se encontró 1 producto."
+            : "Se encontraron " + lista.length + " productos.";
 
     lista.forEach(p => {
+
         const tarjeta = document.createElement("div");
+
         tarjeta.className = "col-sm-6 col-lg-4 col-xl-3";
+
         const imagen = p.imagen
-            ? (String(p.imagen).startsWith("/") || /^https?:\/\//i.test(String(p.imagen))
-                ? String(p.imagen) : "/img/productos/" + String(p.imagen))
+            ? (
+                String(p.imagen).startsWith("/") ||
+                /^https?:\/\//i.test(String(p.imagen))
+                    ? String(p.imagen)
+                    : "/img/productos/" + String(p.imagen)
+            )
             : "/img/productos/sin-imagen.jpg";
-        const etiquetas = [p.tipo_producto, p.categoria].filter(Boolean)
-            .map(etiqueta => `<span class="etiqueta-categoria">${escapar(etiqueta)}</span>`).join("");
-        const mensajeWhatsApp = encodeURIComponent("Hola, quiero consultar por: " + String(p.nombre || ""));
+
+        const etiquetas = [
+            p.tipo_producto,
+            p.categoria
+        ]
+        .filter(Boolean)
+        .map(etiqueta =>
+            `<span class="etiqueta-categoria">${escapar(etiqueta)}</span>`
+        )
+        .join("");
+
+        const mensajeWhatsApp = encodeURIComponent(
+            "Hola, quiero consultar por: " + String(p.nombre || "")
+        );
 
         tarjeta.innerHTML = `
             <div class="card producto-card shadow-sm">
-                <img src="${escapar(imagen)}" class="card-img-top" alt="${escapar(p.nombre)}"
-                     loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Akari+Store'">
+
+                <img src="${escapar(imagen)}"
+                     class="card-img-top"
+                     alt="${escapar(p.nombre)}"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x450?text=Akari+Store'">
+
                 <div class="card-body d-flex flex-column">
+
                     <h5 class="card-title">${escapar(p.nombre)}</h5>
-                    <div class="mb-2">${etiquetas}</div>
-                    <p class="card-text text-secondary">${escapar(p.descripcion || "Diseño disponible en Akari Store.")}</p>
-                    <p class="precio">$${Number(p.precio).toFixed(2)}</p>
-                    ${Number(p.activo) !== 1 ? '<span class="badge text-bg-secondary mb-2">Inactivo</span>' : ''}
+
+                    <div class="mb-2">
+                        ${etiquetas}
+                    </div>
+
+                    <p class="card-text text-secondary">
+                        ${escapar(p.descripcion || "Diseño disponible en Akari Store.")}
+                    </p>
+
+                    <p class="precio">
+                        $${Number(p.precio).toFixed(2)}
+                    </p>
+
+                    ${Number(p.activo) !== 1
+                        ? '<span class="badge text-bg-secondary mb-2">Inactivo</span>'
+                        : ''
+                    }
+
                     ${Number(p.activo) === 1 ? `
                         <a class="btn btn-akari mt-auto mb-2"
                            href="https://wa.me/50360117459?text=${mensajeWhatsApp}"
-                           target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>` : ""}
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Consultar por WhatsApp
+                        </a>
+                    ` : ""}
+
                     ${puedeAdministrar ? `
                         <div class="d-flex flex-wrap gap-1 mt-2">
-                            <button type="button" class="btn btn-outline-dark btn-sm" data-accion="editar" data-id="${Number(p.id_producto)}">Editar</button>
-                            <button type="button" class="btn btn-outline-primary btn-sm" data-accion="estado" data-id="${Number(p.id_producto)}">${Number(p.activo) === 1 ? "Desactivar" : "Activar"}</button>
-                            <button type="button" class="btn btn-danger btn-sm" data-accion="eliminar" data-id="${Number(p.id_producto)}">Eliminar</button>
-                        </div>` : ""}
+
+                            <button type="button"
+                                    class="btn btn-outline-dark btn-sm"
+                                    data-accion="editar"
+                                    data-id="${Number(p.id_producto)}">
+                                Editar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary btn-sm"
+                                    data-accion="estado"
+                                    data-id="${Number(p.id_producto)}">
+                                ${Number(p.activo) === 1 ? "Desactivar" : "Activar"}
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-danger btn-sm"
+                                    data-accion="eliminar"
+                                    data-id="${Number(p.id_producto)}">
+                                Eliminar
+                            </button>
+
+                        </div>
+                    ` : ""}
+
                 </div>
-            </div>`;
+            </div>
+        `;
+
         catalogo.appendChild(tarjeta);
     });
 }
 
+/* ==========================================
+   CARGAR PRODUCTOS DESDE EL SERVIDOR
+========================================== */
+
 async function cargarProductos() {
+
     const cargando = document.getElementById("cargando");
+
     cargando.style.display = "block";
     catalogo.innerHTML = "";
+
     try {
-        const respuesta = await fetch("/productos", { method: "GET", cache: "no-store" });
+
+        const respuesta = await fetch("/productos", {
+            method: "GET",
+            cache: "no-store",
+            credentials: "same-origin"
+        });
+
         const datos = await respuesta.json();
+
         if (!respuesta.ok || datos.estado === false) {
-            throw new Error(datos.mensaje || datos.error || "No se pudieron cargar los productos.");
+            throw new Error(
+                datos.mensaje ||
+                datos.error ||
+                "No se pudieron cargar los productos."
+            );
         }
-        productos = Array.isArray(datos) ? datos : (datos.productos || []);
+
+        productos = Array.isArray(datos)
+            ? datos
+            : (datos.productos || []);
+
         cargando.style.display = "none";
+
         dibujarCatalogo();
+
     } catch (error) {
+
         cargando.style.display = "none";
-        mostrarMensaje("Error al cargar el catálogo: " + error.message);
+
+        mostrarMensaje(
+            "Error al cargar el catálogo: " + error.message
+        );
     }
 }
 
+/* ==========================================
+   LISTA DE CATEGORÍAS ADMINISTRATIVAS
+========================================== */
+
 function dibujarListaCategorias() {
+
     const contenedor = document.getElementById("listaCategoriasAdmin");
+
     contenedor.innerHTML = "";
 
     const grupos = {};
+
     categorias.forEach(categoria => {
-        if (!grupos[categoria.tipo_producto]) grupos[categoria.tipo_producto] = [];
+
+        if (!grupos[categoria.tipo_producto]) {
+            grupos[categoria.tipo_producto] = [];
+        }
+
         grupos[categoria.tipo_producto].push(categoria);
     });
 
     Object.entries(grupos).forEach(([tipo, lista]) => {
+
         const grupo = document.createElement("div");
+
         grupo.className = "mb-4";
+
         const titulo = document.createElement("h6");
+
         titulo.textContent = tipo;
+
         grupo.appendChild(titulo);
 
         lista.forEach(categoria => {
+
             const fila = document.createElement("div");
-            fila.className = "d-flex flex-wrap align-items-center justify-content-between gap-2 border rounded p-2 mb-2";
+
+            fila.className =
+                "d-flex flex-wrap align-items-center justify-content-between gap-2 border rounded p-2 mb-2";
+
             const texto = document.createElement("span");
+
             texto.textContent = categoria.nombre;
+
             const botones = document.createElement("div");
+
             botones.className = "d-flex gap-2";
 
             const editar = document.createElement("button");
+
             editar.type = "button";
             editar.className = "btn btn-outline-primary btn-sm";
             editar.textContent = "Editar";
+
             editar.addEventListener("click", () => {
+
                 categoriaEnEdicion = categoria;
-                document.getElementById("tipoCategoriaAdmin").value = categoria.tipo_producto;
+
+                document.getElementById("tipoCategoriaAdmin").value =
+                    categoria.tipo_producto;
+
                 document.getElementById("tipoCategoriaAdmin").disabled = true;
-                document.getElementById("nombreCategoriaAdmin").value = categoria.nombre;
-                document.getElementById("btnGuardarCategoria").textContent = "Guardar cambios";
-                document.getElementById("btnCancelarCategoria").style.display = "inline-block";
+
+                document.getElementById("nombreCategoriaAdmin").value =
+                    categoria.nombre;
+
+                document.getElementById("btnGuardarCategoria").textContent =
+                    "Guardar cambios";
+
+                document.getElementById("btnCancelarCategoria").style.display =
+                    "inline-block";
             });
 
             const eliminar = document.createElement("button");
+
             eliminar.type = "button";
             eliminar.className = "btn btn-danger btn-sm";
             eliminar.textContent = "Eliminar";
-            eliminar.addEventListener("click", () => eliminarCategoria(categoria));
+
+            eliminar.addEventListener("click", () =>
+                eliminarCategoria(categoria)
+            );
 
             botones.append(editar, eliminar);
+
             fila.append(texto, botones);
+
             grupo.appendChild(fila);
         });
+
         contenedor.appendChild(grupo);
     });
 
     if (categorias.length === 0) {
-        contenedor.textContent = "Todavía no hay categorías registradas.";
+        contenedor.textContent =
+            "Todavía no hay categorías registradas.";
     }
 }
 
+/* ==========================================
+   CANCELAR EDICIÓN DE CATEGORÍA
+========================================== */
+
 function cancelarEdicionCategoria() {
+
     categoriaEnEdicion = null;
+
     document.getElementById("formCategoria").reset();
+
     document.getElementById("tipoCategoriaAdmin").disabled = false;
-    document.getElementById("btnGuardarCategoria").textContent = "Agregar";
-    document.getElementById("btnCancelarCategoria").style.display = "none";
+
+    document.getElementById("btnGuardarCategoria").textContent =
+        "Agregar";
+
+    document.getElementById("btnCancelarCategoria").style.display =
+        "none";
 }
 
+/* ==========================================
+   ELIMINAR CATEGORÍA
+========================================== */
+
 async function eliminarCategoria(categoria) {
-    if (!confirm(`¿Deseas eliminar la categoría "${categoria.nombre}" de ${categoria.tipo_producto}?`)) return;
+
+    if (!confirm(
+        `¿Deseas eliminar la categoría "${categoria.nombre}" de ${categoria.tipo_producto}?`
+    )) return;
+
     try {
+
         const respuesta = await fetch("/categorias", {
+
             method: "DELETE",
-            headers: { "Content-Type": "application/json" },
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
             credentials: "same-origin",
-            body: JSON.stringify({ id_categoria: categoria.id_categoria })
+
+            body: JSON.stringify({
+                id_categoria: categoria.id_categoria
+            })
         });
+
         const datos = await respuesta.json();
+
         if (!respuesta.ok || datos.estado === false) {
-            throw new Error(datos.mensaje || "No se pudo eliminar la categoría.");
+            throw new Error(
+                datos.mensaje || "No se pudo eliminar la categoría."
+            );
         }
+
         mostrarMensaje(datos.mensaje, "success");
+
         await cargarCategorias();
         await cargarProductos();
+
     } catch (error) {
+
         mostrarMensaje(error.message);
     }
 }
 
-document.getElementById("btnNuevo").addEventListener("click", () => abrirFormulario());
-document.getElementById("btnCancelar").addEventListener("click", cerrarFormulario);
-selectorTipo.addEventListener("change", () => actualizarCategoriasFormulario());
+/* ==========================================
+   EVENTOS DE BOTONES Y FILTROS
+========================================== */
+
+document.getElementById("btnNuevo").addEventListener("click", () => {
+    abrirFormulario();
+});
+
+document.getElementById("btnCancelar").addEventListener("click", () => {
+    cerrarFormulario();
+});
+
+selectorTipo.addEventListener("change", () => {
+    actualizarCategoriasFormulario();
+});
+
 document.getElementById("busqueda").addEventListener("input", dibujarCatalogo);
-document.getElementById("filtroEstado").addEventListener("change", dibujarCatalogo);
+
+filtroEstado.addEventListener("change", dibujarCatalogo);
 
 filtroTipo.addEventListener("change", () => {
+
     actualizarFiltroCategorias();
+
     dibujarCatalogo();
 });
+
 filtroCategoria.addEventListener("change", dibujarCatalogo);
 
+/* ==========================================
+   LIMPIAR FILTROS
+========================================== */
+
 document.getElementById("btnLimpiarFiltros").addEventListener("click", () => {
+
     document.getElementById("busqueda").value = "";
+
     filtroTipo.value = "";
+
     actualizarFiltroCategorias();
+
     filtroCategoria.value = "";
-    document.getElementById("filtroEstado").value = "activos";
+
+    // Administradores y empleados ven todos.
+    // Los clientes ven solamente los activos.
+    filtroEstado.value = puedeAdministrar ? "todos" : "activos";
+
     ocultarMensaje();
+
     dibujarCatalogo();
 });
 
+/* ==========================================
+   GUARDAR O EDITAR PRODUCTO
+========================================== */
+
 formProducto.addEventListener("submit", async event => {
+
     event.preventDefault();
+
     if (!puedeAdministrar) {
+
         mostrarMensaje("No tienes permiso para administrar productos.");
+
         return;
     }
 
     const id = document.getElementById("idProducto").value;
+
     const datos = new FormData(formProducto);
-    datos.set("activo", document.getElementById("activo").checked ? "1" : "0");
+
+    datos.set(
+        "activo",
+        document.getElementById("activo").checked ? "1" : "0"
+    );
+
     const url = id ? "/productos/editar" : "/productos";
+
     const botonGuardar = document.getElementById("btnGuardar");
+
     botonGuardar.disabled = true;
 
     try {
-        const respuesta = await fetch(url, { method: "POST", body: datos });
+
+        const respuesta = await fetch(url, {
+            method: "POST",
+            body: datos
+        });
+
         const resultado = await respuesta.json();
+
         if (!respuesta.ok || resultado.estado === false) {
-            throw new Error(resultado.mensaje || resultado.error || "No se pudo guardar el producto.");
+            throw new Error(
+                resultado.mensaje ||
+                resultado.error ||
+                "No se pudo guardar el producto."
+            );
         }
+
         cerrarFormulario();
-        mostrarMensaje(resultado.mensaje || "Producto guardado correctamente.", "success");
+
+        mostrarMensaje(
+            resultado.mensaje || "Producto guardado correctamente.",
+            "success"
+        );
+
         await cargarProductos();
+
     } catch (error) {
+
         mostrarMensaje("Error al guardar: " + error.message);
+
     } finally {
+
         botonGuardar.disabled = false;
-        botonGuardar.textContent = document.getElementById("idProducto").value ? "Guardar cambios" : "Guardar producto";
     }
 });
 
+/* ==========================================
+   ELIMINAR PRODUCTO
+========================================== */
+
 async function eliminarProducto(id) {
-    if (!confirm("¿Estás seguro de que deseas eliminar este producto?")) return;
+
+    if (!confirm("¿Estás seguro de que deseas eliminar este producto?")) {
+        return;
+    }
+
     try {
+
         const respuesta = await fetch("/productos/eliminar", {
+
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id_producto: id })
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                id_producto: id
+            })
         });
+
         const resultado = await respuesta.json();
+
         if (!respuesta.ok || resultado.estado === false) {
-            throw new Error(resultado.mensaje || resultado.error || "No se pudo eliminar el producto.");
+            throw new Error(
+                resultado.mensaje ||
+                resultado.error ||
+                "No se pudo eliminar el producto."
+            );
         }
-        mostrarMensaje(resultado.mensaje || "Producto eliminado correctamente.", "success");
+
+        mostrarMensaje(
+            resultado.mensaje || "Producto eliminado correctamente.",
+            "success"
+        );
+
         await cargarProductos();
+
     } catch (error) {
+
         mostrarMensaje("Error al eliminar: " + error.message);
     }
 }
 
+/* ==========================================
+   EDITAR, ACTIVAR, DESACTIVAR Y ELIMINAR
+========================================== */
+
 catalogo.addEventListener("click", async event => {
+
     const boton = event.target.closest("button[data-accion]");
+
     if (!boton || !puedeAdministrar) return;
+
     const id = Number(boton.dataset.id);
-    const producto = productos.find(p => Number(p.id_producto) === id);
+
+    const producto = productos.find(p =>
+        Number(p.id_producto) === id
+    );
+
     if (!producto) return;
 
+    // EDITAR
     if (boton.dataset.accion === "editar") {
+
         abrirFormulario(producto);
+
         return;
     }
+
+    // ELIMINAR
     if (boton.dataset.accion === "eliminar") {
+
         await eliminarProducto(id);
+
         return;
     }
+
+    // ACTIVAR O DESACTIVAR
     if (boton.dataset.accion === "estado") {
+
         const nuevoEstado = Number(producto.activo) === 1 ? 0 : 1;
-        if (!confirm(nuevoEstado ? "¿Deseas activar este producto?" : "¿Deseas desactivar este producto?")) return;
+
+        const confirmacion = nuevoEstado
+            ? "¿Deseas activar este producto?"
+            : "¿Deseas desactivar este producto?";
+
+        if (!confirm(confirmacion)) return;
+
+        boton.disabled = true;
+
         try {
+
             const respuesta = await fetch("/productos/estado", {
+
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id_producto: id, activo: nuevoEstado })
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    id_producto: id,
+                    activo: nuevoEstado
+                })
             });
+
             const datos = await respuesta.json();
+
             if (!respuesta.ok || datos.estado === false) {
-                throw new Error(datos.mensaje || datos.error || "No se pudo cambiar el estado.");
+                throw new Error(
+                    datos.mensaje ||
+                    datos.error ||
+                    "No se pudo cambiar el estado."
+                );
             }
-            mostrarMensaje(datos.mensaje || "Estado actualizado correctamente.", "success");
+
+            mostrarMensaje(
+                datos.mensaje || "Estado actualizado correctamente.",
+                "success"
+            );
+
+            // Volver a cargar todos los productos.
             await cargarProductos();
+
         } catch (error) {
+
             mostrarMensaje(error.message);
+
+        } finally {
+
+            boton.disabled = false;
         }
     }
 });
 
+/* ==========================================
+   ADMINISTRAR CATEGORÍAS
+========================================== */
+
 document.getElementById("btnAdministrarCategorias").addEventListener("click", async () => {
+
     document.getElementById("panelCategorias").style.display = "block";
+
     try {
+
         await cargarCategorias();
+
     } catch (error) {
+
         mostrarMensaje(error.message);
     }
-    document.getElementById("panelCategorias").scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("panelCategorias").scrollIntoView({
+        behavior: "smooth"
+    });
 });
+
 document.getElementById("btnCerrarCategorias").addEventListener("click", () => {
+
     document.getElementById("panelCategorias").style.display = "none";
+
     cancelarEdicionCategoria();
 });
-document.getElementById("btnCancelarCategoria").addEventListener("click", cancelarEdicionCategoria);
+
+document.getElementById("btnCancelarCategoria").addEventListener("click", () => {
+
+    cancelarEdicionCategoria();
+});
+
+/* ==========================================
+   GUARDAR O EDITAR CATEGORÍA
+========================================== */
 
 document.getElementById("formCategoria").addEventListener("submit", async event => {
+
     event.preventDefault();
+
     const tipo = document.getElementById("tipoCategoriaAdmin").value;
-    const nombreNuevo = document.getElementById("nombreCategoriaAdmin").value.trim();
+
+    const nombreNuevo = document.getElementById("nombreCategoriaAdmin")
+        .value.trim();
 
     if (!nombreNuevo) {
+
         mostrarMensaje("Escribe el nombre de la categoría.");
+
         return;
     }
 
     const editando = Boolean(categoriaEnEdicion);
+
     const metodo = editando ? "PUT" : "POST";
+
     const cuerpo = {
         tipo_producto: tipo,
         nombre: nombreNuevo
     };
-    if (editando) cuerpo.id_categoria = categoriaEnEdicion.id_categoria;
+
+    if (editando) {
+        cuerpo.id_categoria = categoriaEnEdicion.id_categoria;
+    }
 
     try {
+
         const respuesta = await fetch("/categorias", {
+
             method: metodo,
-            headers: { "Content-Type": "application/json" },
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
             credentials: "same-origin",
+
             body: JSON.stringify(cuerpo)
         });
+
         const datos = await respuesta.json();
+
         if (!respuesta.ok || datos.estado === false) {
-            throw new Error(datos.mensaje || "No se pudo guardar la categoría.");
+            throw new Error(
+                datos.mensaje || "No se pudo guardar la categoría."
+            );
         }
 
         mostrarMensaje(datos.mensaje, "success");
+
         cancelarEdicionCategoria();
+
         await cargarCategorias();
+
         await cargarProductos();
+
     } catch (error) {
+
         mostrarMensaje(error.message);
     }
 });
 
+/* ==========================================
+   CERRAR SESIÓN
+========================================== */
+
 document.getElementById("btnCerrar").addEventListener("click", async () => {
+
     try {
-        await fetch("/logout", { method: "POST" });
+
+        await fetch("/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
     } catch (error) {
+
         console.error("Error al cerrar sesión:", error);
     }
+
     localStorage.removeItem("usuario");
     localStorage.removeItem("nombre");
     localStorage.removeItem("rol");
+
     window.location.replace("/login.html");
 });
 
-if (!rol) {
-    window.location.replace("/login.html");
+
+/* ==========================================
+   CHAT IA - AKARI STORE
+========================================== */
+
+const btnChatAkari = document.getElementById("btnChatAkari");
+const ventanaChat = document.getElementById("ventanaChat");
+const cerrarChat = document.getElementById("cerrarChat");
+const formChat = document.getElementById("formChat");
+const entradaChat = document.getElementById("entradaChat");
+const mensajesChat = document.getElementById("mensajesChat");
+const btnEnviarChat = document.getElementById("btnEnviarChat");
+
+// Abrir y cerrar el chat
+if (btnChatAkari && ventanaChat && cerrarChat && entradaChat) {
+
+    btnChatAkari.addEventListener("click", () => {
+        ventanaChat.style.display = "flex";
+        entradaChat.focus();
+        console.log("Chat Akari abierto correctamente");
+    });
+
+    cerrarChat.addEventListener("click", () => {
+        ventanaChat.style.display = "none";
+    });
+
 } else {
-    Promise.all([cargarCategorias(), cargarProductos()]).catch(error => {
+    console.error("No se encontraron todos los elementos del chat.");
+}
+
+// Mostrar mensajes
+function agregarMensajeChat(texto, tipo) {
+
+    const mensaje = document.createElement("div");
+
+    mensaje.className = "mensaje-chat " +
+        (tipo === "usuario" ? "mensaje-usuario" : "mensaje-ia");
+
+    mensaje.textContent = texto;
+
+    mensajesChat.appendChild(mensaje);
+
+    mensajesChat.scrollTop = mensajesChat.scrollHeight;
+
+    return mensaje;
+}
+
+// Enviar pregunta a Gemini
+formChat.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const pregunta = entradaChat.value.trim();
+
+    if (!pregunta) return;
+
+    agregarMensajeChat(pregunta, "usuario");
+
+    entradaChat.value = "";
+    entradaChat.disabled = true;
+    btnEnviarChat.disabled = true;
+
+    const cargando = agregarMensajeChat(
+        "Estoy pensando... ✨",
+        "ia"
+    );
+
+    try {
+
+        const respuesta = await fetch("/chat-ia", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json; charset=utf-8"
+            },
+
+            credentials: "same-origin",
+
+            body: JSON.stringify({
+                mensaje: pregunta
+            })
+
+        });
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok || datos.estado === false) {
+            throw new Error(
+                datos.mensaje ||
+                datos.error ||
+                "No pude responder en este momento."
+            );
+        }
+
+        cargando.textContent =
+            datos.respuesta || "No recibí una respuesta del asistente.";
+
+    } catch (error) {
+
+        cargando.textContent =
+            "Lo siento, ocurrió un problema: " + error.message;
+
+    } finally {
+
+        entradaChat.disabled = false;
+        btnEnviarChat.disabled = false;
+        entradaChat.focus();
+
+        mensajesChat.scrollTop = mensajesChat.scrollHeight;
+    }
+});
+
+
+/* ==========================================
+   INICIAR CATÁLOGO
+========================================== */
+
+if (!rol) {
+
+    window.location.replace("/login.html");
+
+} else {
+
+    Promise.all([
+        cargarCategorias(),
+        cargarProductos()
+    ]).catch(error => {
+
         document.getElementById("cargando").style.display = "none";
-        mostrarMensaje("Error al iniciar el catálogo: " + error.message);
+
+        mostrarMensaje(
+            "Error al iniciar el catálogo: " + error.message
+        );
     });
 }
+
 </script>
 </body>
 </html>
